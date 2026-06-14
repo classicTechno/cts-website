@@ -1,0 +1,167 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* CTS Brand Design System
+   Brand: deep blue + cyan accent on white, with a premium dark hero.
+   All tokens here — never hardcode colors in components. */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0%);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  width: max-content;
+  animation: marquee 18s linear infinite;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-elegant: 0 20px 60px -25px color-mix(in oklab, var(--brand) 45%, transparent);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--accent-cyan) 30%, transparent),
+    0 25px 60px -20px color-mix(in oklab, var(--accent-cyan) 35%, transparent);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Brand palette (mapped from hex):
+     #0066CC primary blue, #0EA5E9 cyan, #0A0A0A black, #111827 ink,
+     #F8FAFC light gray surface. */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.025 256);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.025 256);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.025 256);
+
+  --primary: oklch(0.52 0.18 255);          /* #0066CC */
+  --primary-foreground: oklch(0.99 0.005 250);
+  --brand: oklch(0.52 0.18 255);
+  --brand-foreground: oklch(0.99 0.005 250);
+  --brand-soft: oklch(0.96 0.02 255);
+  --accent-cyan: oklch(0.74 0.14 230);      /* #0EA5E9 */
+
+  --secondary: oklch(0.97 0.01 250);
+  --secondary-foreground: oklch(0.18 0.025 256);
+  --muted: oklch(0.98 0.005 250);            /* #F8FAFC */
+  --muted-foreground: oklch(0.50 0.02 256);
+  --accent: oklch(0.96 0.02 255);
+  --accent-foreground: oklch(0.52 0.18 255);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.01 256);
+  --input: oklch(0.92 0.01 256);
+  --ring: oklch(0.52 0.18 255);
+
+  --ink: oklch(0.21 0.03 264);               /* #111827 */
+  --surface: oklch(0.98 0.005 250);
+
+  --gradient-hero: linear-gradient(
+    135deg,
+    oklch(0.16 0.04 260) 0%,
+    oklch(0.22 0.08 258) 45%,
+    oklch(0.36 0.16 250) 100%
+  );
+  --gradient-brand: linear-gradient(
+    135deg,
+    var(--brand) 0%,
+    var(--accent-cyan) 100%
+  );
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+}
+
+@utility gradient-hero {
+  background: var(--gradient-hero);
+}
+@utility gradient-brand {
+  background: var(--gradient-brand);
+}
+@utility gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility section {
+  padding-block: 5rem;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 35s linear infinite;
+}
